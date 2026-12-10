@@ -477,16 +477,16 @@ df_bootstrap %>% tidy()
 ## # A tibble: 87,000 × 3
 ##      Row Data     Resample     
 ##    <int> <chr>    <chr>        
-##  1     1 Analysis Bootstrap0003
-##  2     1 Analysis Bootstrap0004
-##  3     1 Analysis Bootstrap0009
-##  4     1 Analysis Bootstrap0015
-##  5     1 Analysis Bootstrap0016
-##  6     1 Analysis Bootstrap0018
-##  7     1 Analysis Bootstrap0019
-##  8     1 Analysis Bootstrap0020
-##  9     1 Analysis Bootstrap0021
-## 10     1 Analysis Bootstrap0024
+##  1     1 Analysis Bootstrap0001
+##  2     1 Analysis Bootstrap0002
+##  3     1 Analysis Bootstrap0003
+##  4     1 Analysis Bootstrap0006
+##  5     1 Analysis Bootstrap0007
+##  6     1 Analysis Bootstrap0008
+##  7     1 Analysis Bootstrap0010
+##  8     1 Analysis Bootstrap0012
+##  9     1 Analysis Bootstrap0013
+## 10     1 Analysis Bootstrap0015
 ## # ℹ 86,990 more rows
 ```
 
@@ -553,16 +553,16 @@ df_bootstrap %>% tidy()
 ## # A tibble: 87,000 × 3
 ##      Row Data     Resample     
 ##    <int> <chr>    <chr>        
-##  1     1 Analysis Bootstrap0006
-##  2     1 Analysis Bootstrap0007
-##  3     1 Analysis Bootstrap0009
-##  4     1 Analysis Bootstrap0010
-##  5     1 Analysis Bootstrap0011
-##  6     1 Analysis Bootstrap0012
-##  7     1 Analysis Bootstrap0014
-##  8     1 Analysis Bootstrap0015
-##  9     1 Analysis Bootstrap0017
-## 10     1 Analysis Bootstrap0018
+##  1     1 Analysis Bootstrap0003
+##  2     1 Analysis Bootstrap0004
+##  3     1 Analysis Bootstrap0005
+##  4     1 Analysis Bootstrap0007
+##  5     1 Analysis Bootstrap0009
+##  6     1 Analysis Bootstrap0010
+##  7     1 Analysis Bootstrap0011
+##  8     1 Analysis Bootstrap0012
+##  9     1 Analysis Bootstrap0013
+## 10     1 Analysis Bootstrap0015
 ## # ℹ 86,990 more rows
 ```
 
