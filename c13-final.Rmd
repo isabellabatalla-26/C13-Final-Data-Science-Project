@@ -2,7 +2,7 @@
 title: "c13-price-of-a-cappucino"
 authors: "Zara Coakley, Isabella Batalla, Lea Voytovych"
 date: "2026-12-05"
-output: html_document
+output: md_document
 ---
 
 # Factors Affecting Global Cappuccino Prices and Barista Wages
