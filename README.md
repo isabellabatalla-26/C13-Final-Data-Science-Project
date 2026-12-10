@@ -9,5 +9,5 @@ This is the final project for IDX 2131 (Data Science) at Olin College.
 
 ---
 ## Research Question
-* **Primary Question:** What does the price of a cappuccino look like in countries that favor that particular drink, and what broader factors influence cappuccino prices and barista wages across the world?
+* **Primary Question:** What factors influence cappuccino prices and barista wages across the world?
 
