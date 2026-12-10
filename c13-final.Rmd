@@ -7,6 +7,10 @@ output: md_document
 
 # Factors Affecting Global Cappuccino Prices and Barista Wages
 
+Isabella, Lea, and Zara
+
+December 10, 2026
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 library(tidyverse)

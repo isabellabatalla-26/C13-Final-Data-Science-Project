@@ -1,11 +1,8 @@
----
-
-editor_options: 
-  markdown: 
-    wrap: 72
----
-
 # Factors Affecting Global Cappuccino Prices and Barista Wages
+
+Isabella, Lea, and Zara
+
+December 10, 2026
 
 ## Introduction
 
@@ -66,7 +63,7 @@ Before investing factors impacting cappuccino prices and barista wages, we explo
 df_cafe <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-08/cafe.csv')
 
 ## Rows: 2594 Columns: 10
-## ── Column specification ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: ","
 ## chr (3): country, city, original_currency
 ## dbl (4): hourly_wage_gbp, price_gbp, price, hourly_wage
@@ -78,7 +75,7 @@ df_cafe <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/ti
 df_cappuccino_index <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-09-08/cappuccino_index.csv')
 
 ## Rows: 87 Columns: 6
-## ── Column specification ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: ","
 ## chr (2): country, index_as_time
 ## dbl (4): index, n, minutes, seconds
@@ -89,7 +86,7 @@ df_cappuccino_index <- readr::read_csv('https://raw.githubusercontent.com/rforda
 df_fav_coffee <- read_csv("./data/favorite_coffee_types_by_country.csv")
 
 ## Rows: 85 Columns: 2
-## ── Column specification ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: ","
 ## chr (2): country, coffee_type
 ## 
@@ -405,7 +402,7 @@ Finally, we investigated how the amount of coffee produced by a country relates 
 df_full_coffee_production <- read_csv("./data/full_coffee_exports.csv")
 
 ## Rows: 80 Columns: 12
-## ── Column specification ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: ","
 ## chr (7): Domain Code, Domain, Area, Element, Item, Flag, Flag Description
 ## dbl (4): Area Code, Element Code, Item Code, Value
@@ -528,10 +525,10 @@ df_bootstrap %>% tidy()
 ##  4     1 Analysis Bootstrap0004
 ##  5     1 Analysis Bootstrap0005
 ##  6     1 Analysis Bootstrap0007
-##  7     1 Analysis Bootstrap0009
-##  8     1 Analysis Bootstrap0012
+##  7     1 Analysis Bootstrap0008
+##  8     1 Analysis Bootstrap0010
 ##  9     1 Analysis Bootstrap0013
-## 10     1 Analysis Bootstrap0021
+## 10     1 Analysis Bootstrap0014
 ## # ℹ 86,990 more rows
 
 alpha <- 0.05
@@ -592,15 +589,15 @@ df_bootstrap %>% tidy()
 ##      Row Data     Resample     
 ##    <int> <chr>    <chr>        
 ##  1     1 Analysis Bootstrap0001
-##  2     1 Analysis Bootstrap0003
+##  2     1 Analysis Bootstrap0002
 ##  3     1 Analysis Bootstrap0004
-##  4     1 Analysis Bootstrap0005
-##  5     1 Analysis Bootstrap0006
-##  6     1 Analysis Bootstrap0008
-##  7     1 Analysis Bootstrap0009
-##  8     1 Analysis Bootstrap0011
-##  9     1 Analysis Bootstrap0012
-## 10     1 Analysis Bootstrap0016
+##  4     1 Analysis Bootstrap0008
+##  5     1 Analysis Bootstrap0009
+##  6     1 Analysis Bootstrap0010
+##  7     1 Analysis Bootstrap0011
+##  8     1 Analysis Bootstrap0012
+##  9     1 Analysis Bootstrap0014
+## 10     1 Analysis Bootstrap0015
 ## # ℹ 86,990 more rows
 
 alpha <- 0.05
