@@ -324,108 +324,6 @@ We also performed a bootstrap analysis on the skew, which also failed to reject 
 
 Ultimately, whether or not cappuccino was one of the country’s most searched drinks based on Google searches was not found to be significantly correlated with coffee prices or barista wages, though more certainty could be achieved with more samples of wage and price pairings in different countries and a dataset of each country’s most popular coffees that uses more transparent methodology.
 
-### Supplemental Graphs
-
-```{r}
-df_bootstrap <- 
-  df_cafe_by_country %>% 
-  # Create the bootstrap resamplings
-  bootstraps(., times = 1000) %>% 
-  # Finicky code: Compute an estimate for each resampling (`splits` column)
-  mutate(
-    # The `map_*` family of functions iterates a provided function over a column
-    sample_skew = map_dbl(
-      # Chosen column
-      splits,
-      # Function we provide (defined inline)
-      function(split_df) {
-        # First, we use `analysis()` to translate the split into usable data
-        split_df %>% 
-          analysis() %>% 
-          # Then, we carry out whatever analysis we want
-          summarize(sample_skew = skewness(hourly_wage_gbp[cappuccino_favorite == "Yes"]) - skewness(hourly_wage_gbp[cappuccino_favorite == "No"])) %>% 
-          # One last wrangling step
-          pull(sample_skew)
-      }
-    )
-  )
-
-df_bootstrap %>% tidy()
-
-alpha <- 0.05
-
-df_hi_lo <- 
-  df_bootstrap %>% 
-  summarize(
-    # task_begin
-    mean_lo = quantile(sample_skew, alpha / 2),
-    mean_up = quantile(sample_skew, 1 - alpha / 2),
-    # task_end
-  )
-
-df_bootstrap %>% 
-  ggplot(aes(sample_skew)) +
-  geom_histogram() +
-  geom_vline(
-    data = df_hi_lo,
-    mapping = aes(xintercept = mean_lo)
-  ) +
-  geom_vline(
-    data = df_hi_lo,
-    mapping = aes(xintercept = mean_up)
-  )
-```
-
-```{r}
-df_bootstrap <- 
-  df_cafe_by_country %>% 
-  # Create the bootstrap resamplings
-  bootstraps(., times = 1000) %>% 
-  # Finicky code: Compute an estimate for each resampling (`splits` column)
-  mutate(
-    # The `map_*` family of functions iterates a provided function over a column
-    sample_mean = map_dbl(
-      # Chosen column
-      splits,
-      # Function we provide (defined inline)
-      function(split_df) {
-        # First, we use `analysis()` to translate the split into usable data
-        split_df %>% 
-          analysis() %>% 
-          # Then, we carry out whatever analysis we want
-          summarize(sample_mean = skewness(price_gbp[cappuccino_favorite == "Yes"]) - skewness(price_gbp[cappuccino_favorite == "No"])) %>% 
-          # One last wrangling step
-          pull(sample_mean)
-      }
-    )
-  )
-
-df_bootstrap %>% tidy()
-
-alpha <- 0.05
-
-df_hi_lo <- 
-  df_bootstrap %>% 
-  summarize(
-    # task_begin
-    mean_lo = quantile(sample_mean, alpha / 2),
-    mean_up = quantile(sample_mean, 1 - alpha / 2),
-    # task_end
-  )
-
-df_bootstrap %>% 
-  ggplot(aes(sample_mean)) +
-  geom_histogram() +
-  geom_vline(
-    data = df_hi_lo,
-    mapping = aes(xintercept = mean_lo)
-  ) +
-  geom_vline(
-    data = df_hi_lo,
-    mapping = aes(xintercept = mean_up)
-  )
-```
-
 ### Coffee Producing Countries
 
 Finally, we investigated how the amount of coffee produced by a country relates to the cappuccino price and hourly barista wage.
@@ -501,3 +399,109 @@ Some lingering questions we have about the data are:
 - If the three factors we investigated do not significantly impact cappuccino prices and barista wages, then what else might be causing variability in the relationship between those variables?
 
 - How would it impact our results if the dataset were a true random sample of all the cafes in the world, or if every country was represented in the dataset?
+
+### Supplemental Graphs
+
+Bootstrap tests testing the skew of price and barista wages vs. whether cappuccino is one of a country's most searched drinks (see Section: Is the Cappuccino a Popular Drink?)
+
+```{r}
+df_bootstrap <- 
+  df_cafe_by_country %>% 
+  # Create the bootstrap resamplings
+  bootstraps(., times = 1000) %>% 
+  # Finicky code: Compute an estimate for each resampling (`splits` column)
+  mutate(
+    # The `map_*` family of functions iterates a provided function over a column
+    sample_skew = map_dbl(
+      # Chosen column
+      splits,
+      # Function we provide (defined inline)
+      function(split_df) {
+        # First, we use `analysis()` to translate the split into usable data
+        split_df %>% 
+          analysis() %>% 
+          # Then, we carry out whatever analysis we want
+          summarize(sample_skew = skewness(hourly_wage_gbp[cappuccino_favorite == "Yes"]) - skewness(hourly_wage_gbp[cappuccino_favorite == "No"])) %>% 
+          # One last wrangling step
+          pull(sample_skew)
+      }
+    )
+  )
+
+df_bootstrap %>% tidy()
+
+alpha <- 0.05
+
+df_hi_lo <- 
+  df_bootstrap %>% 
+  summarize(
+    # task_begin
+    skew_lo = quantile(sample_skew, alpha / 2),
+    skew_up = quantile(sample_skew, 1 - alpha / 2),
+    # task_end
+  )
+
+df_bootstrap %>% 
+  ggplot(aes(sample_skew)) +
+  geom_histogram() +
+  geom_vline(
+    data = df_hi_lo,
+    mapping = aes(xintercept = skew_lo)
+  ) +
+  geom_vline(
+    data = df_hi_lo,
+    mapping = aes(xintercept = skew_up)
+  )
+```
+
+```{r}
+df_bootstrap <- 
+  df_cafe_by_country %>% 
+  # Create the bootstrap resamplings
+  bootstraps(., times = 1000) %>% 
+  # Finicky code: Compute an estimate for each resampling (`splits` column)
+  mutate(
+    # The `map_*` family of functions iterates a provided function over a column
+    sample_skew = map_dbl(
+      # Chosen column
+      splits,
+      # Function we provide (defined inline)
+      function(split_df) {
+        # First, we use `analysis()` to translate the split into usable data
+        split_df %>% 
+          analysis() %>% 
+          # Then, we carry out whatever analysis we want
+          summarize(sample_skew = skewness(price_gbp[cappuccino_favorite == "Yes"]) - skewness(price_gbp[cappuccino_favorite == "No"])) %>% 
+          # One last wrangling step
+          pull(sample_skew)
+      }
+    )
+  )
+
+df_bootstrap %>% tidy()
+
+alpha <- 0.05
+
+df_hi_lo <- 
+  df_bootstrap %>% 
+  summarize(
+    # task_begin
+    skew_lo = quantile(sample_skew, alpha / 2),
+    skew_up = quantile(sample_skew, 1 - alpha / 2),
+    # task_end
+  )
+
+df_bootstrap %>% 
+  ggplot(aes(sample_skew)) +
+  geom_histogram() +
+  geom_vline(
+    data = df_hi_lo,
+    mapping = aes(xintercept = skew_lo)
+  ) +
+  geom_vline(
+    data = df_hi_lo,
+    mapping = aes(xintercept = skew_up)
+  )
+```
+
+### 
